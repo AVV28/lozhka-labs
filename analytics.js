@@ -1,6 +1,6 @@
 /* Учебная веб-аналитика: включается только с согласия посетителя. */
 (() => {
-  const consentKey = 'lozhka-analytics-consent';
+  const consentKey = 'lozhka-analytics-consent-v2';
   const gaId = 'G-SW9KM861LX';
   let started = false;
   const pageUrl = location.origin + location.pathname;
@@ -25,6 +25,17 @@
     if (location.pathname.endsWith('/contacts.html')) {
       gtag('event', 'contact_visit', {page_location: pageUrl});
     }
+    // Яндекс Метрика: тот же добровольный выбор, без Вебвизора и записи форм.
+    const ymId = 115248884;
+    window.ym = window.ym || function(){ (window.ym.a = window.ym.a || []).push(arguments); };
+    window.ym.l = Date.now();
+    const ymTag = document.createElement('script');
+    ymTag.async = true;
+    ymTag.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + ymId;
+    document.head.append(ymTag);
+    ym(ymId, 'init', {defer:true, webvisor:false, clickmap:false, trackLinks:false,
+      accurateTrackBounce:true, ecommerce:false});
+    ym(ymId, 'hit', pageUrl, {title:document.title, referer:ref});
     document.addEventListener('click', event => {
       if(event.target.closest('#theme')) gtag('event', 'theme_toggle');
       if(event.target.closest('#like')) gtag('event', 'like_click');
@@ -37,7 +48,7 @@
     maxWidth:'680px',zIndex:'1000',background:'#ffffff',color:'#24332b',padding:'14px',
     border:'1px solid #d5dcd7',borderRadius:'14px',boxShadow:'0 4px 24px #0002',fontSize:'14px'});
   const text = document.createElement('p');
-  text.textContent = 'Учебный сайт использует Google Analytics для подсчёта просмотров и обезличенных действий. Можно отказаться.';
+  text.textContent = 'Учебный сайт использует Google Analytics и Яндекс Метрику для подсчёта просмотров и обезличенных действий. Можно отказаться.';
   text.style.margin = '0 0 10px';
   const yes = document.createElement('button'), no = document.createElement('button');
   yes.textContent = 'Разрешить аналитику'; no.textContent = 'Отказаться';
